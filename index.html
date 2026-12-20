@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Christmas Dinner">
+<meta name="theme-color" content="#f4ece0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Christmas Dinner</title>
+<style>
+  :root {
+    --bg: #f4ece0; --card: #fffaf3; --ink: #4b3f36; --soft: #8c7b6c; --line: #e8dccd;
+    --accent: #c4876f; --late: #f6dcd4; --next: #fbefd2;
+    --oven: #f3d5cc; --air: #d4e2ee; --hob: #f4e5b5; --micro: #e2d8ec; --prep: #d6e4cf; --fridge: #d5ebe6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.45 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  h1, h2, .clock, .time { font-family: Fraunces, Georgia, serif; font-weight: 500; }
+  .wrap { display: grid; grid-template-columns: 330px 1fr; gap: 28px; padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 40px max(24px, env(safe-area-inset-left)); }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } aside { position: static !important; max-height: none !important; } }
+
+  aside { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow: auto; display: grid; gap: 16px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
+  h1 { font-size: 34px; margin: 0; line-height: 1.1; }
+  .sub { color: var(--soft); margin: 4px 0 0; }
+  .clock { font-size: 56px; line-height: 1; margin: 0; }
+  .nextup { margin-top: 10px; background: var(--next); border-radius: 14px; padding: 12px 14px; font-size: 17px; }
+  .nextup b { display: block; font-size: 19px; }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+  label.field { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; color: var(--soft); }
+  input[type=date], input[type=time], input[type=number] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; width: 150px; }
+  .facts { margin: 10px 0 0; padding: 0; list-style: none; font-size: 16px; }
+  .facts li { display: flex; justify-content: space-between; padding: 3px 0; border-top: 1px dashed var(--line); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+  button.on { background: var(--prep); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .02em; padding: 2px 10px; border-radius: 99px; vertical-align: 2px; }
+  .Oven { background: var(--oven); } .Air { background: var(--air); } .Hob { background: var(--hob); }
+  .Microwave { background: var(--micro); } .Prep { background: var(--prep); } .Fridge { background: var(--fridge); }
+
+  h2 { font-size: 28px; margin: 26px 0 10px; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 1; }
+  h2:first-child { margin-top: 0; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .item { display: grid; grid-template-columns: 92px 44px 1fr auto; gap: 14px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .item input { appearance: none; -webkit-appearance: none; width: 40px; height: 40px; margin: 0; border: 2px solid var(--accent); border-radius: 50%; background: #fff; display: grid; place-content: center; cursor: pointer; }
+  .item input:checked { background: var(--accent); }
+  .item input:checked::after { content: ""; width: 10px; height: 18px; border: solid #fff; border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+  .time { font-size: 26px; line-height: 1.1; }
+  .time small { display: block; font-family: Figtree, sans-serif; font-size: 13px; color: var(--soft); }
+  .title { font-weight: 600; font-size: 20px; }
+  .detail { color: var(--soft); margin-top: 4px; font-size: 17px; }
+  .rel { color: var(--soft); font-size: 15px; white-space: nowrap; padding-top: 4px; }
+  .item.late { background: var(--late); }
+  .item.next { background: var(--next); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .item.done { opacity: .5; }
+  .item.done .title { text-decoration: line-through; }
+  .rel { display: grid; justify-items: end; gap: 8px; }
+  .tbtn { font-size: 14px; padding: 5px 12px; background: var(--card); border-color: var(--accent); }
+
+  body { padding-bottom: 110px; }
+  aside { max-height: calc(100vh - 140px) !important; }
+  .timers { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 12px; align-items: center; overflow-x: auto;
+    padding: 12px max(20px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    background: rgba(255, 250, 243, .94); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  #tlist { display: flex; gap: 12px; }
+  .timer { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: center; background: var(--air); border-radius: 16px; padding: 8px 10px 8px 16px; white-space: nowrap; }
+  .timer .tname { font-size: 14px; color: var(--soft); grid-column: 1; }
+  .timer .tleft { font: 500 30px/1.05 Fraunces, Georgia, serif; grid-column: 1; font-variant-numeric: tabular-nums; }
+  .timer button { grid-column: 2; grid-row: 1 / 3; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--card); }
+  .timer.ring { background: var(--oven); animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { to { background: #e9b4a6; } }
+  #addTimer { flex: none; font-weight: 600; padding: 12px 20px; background: var(--prep); }
+
+  dialog { border: none; border-radius: 22px; padding: 22px 26px; background: var(--card); color: var(--ink); width: min(420px, 90vw); box-shadow: 0 20px 60px rgba(75, 63, 54, .25); }
+  dialog::backdrop { background: rgba(75, 63, 54, .3); }
+  dialog h3 { font: 500 26px Fraunces, Georgia, serif; margin: 0 0 8px; }
+  dialog input#tName { width: 250px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .quick button { font-size: 14px; padding: 4px 12px; }
+  dialog .btns { justify-content: flex-end; margin-top: 14px; }
+  dialog .go { background: var(--accent); color: #fff; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="panel">
+      <h1>Christmas Dinner</h1>
+      <p class="sub">for 12 · tap a step to tick it off</p>
+    </div>
+    <div class="panel">
+      <p class="clock" id="clock"></p>
+      <div class="nextup" id="nextup"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="sub" id="count"></p>
+    </div>
+    <div class="panel">
+      <label class="field">Main served at <input type="time" id="time" step="300"></label>
+      <label class="field">Turkey weight (kg) <input type="number" id="kg" min="3" max="12" step="0.1"></label>
+      <ul class="facts" id="facts"></ul>
+    </div>
+    <div class="panel btns">
+      <button id="wake">Keep screen on</button>
+      <button id="jump">Jump to next</button>
+      <button id="reset">Untick all</button>
+    </div>
+    <div class="panel legend">
+      <span class="tag Oven">Oven</span><span class="tag Air">Air fryer</span><span class="tag Hob">Hob</span>
+      <span class="tag Microwave">Microwave</span><span class="tag Prep">Prep</span><span class="tag Fridge">Fridge</span>
+    </div>
+  </aside>
+  <main id="list"></main>
+</div>
+
+<div class="timers"><div id="tlist"></div><button id="addTimer">+ Timer</button></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="tform">
+    <h3>New timer</h3>
+    <label class="field">What for <input id="tName" required autocomplete="off"></label>
+    <label class="field">Minutes <input type="number" id="tMin" min="1" max="2880" required></label>
+    <label class="field">Started at <input type="time" id="tAt" required></label>
+    <div class="quick">Forgot to start it?
+      <button type="button" data-ago="5">5 min ago</button><button type="button" data-ago="10">10 min ago</button><button type="button" data-ago="15">15 min ago</button>
+    </div>
+    <div class="btns"><button type="button" id="tCancel">Cancel</button><button class="go" id="tGo">Start timer</button></div>
+  </form>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const DATE = `${new Date().getFullYear()}-12-25`; // Christmas Day this year
+const S = Object.assign({ time: '15:00', kg: 6.5, done: {}, timers: [] }, JSON.parse(localStorage.getItem('xmas') || '{}'));
+const save = () => localStorage.setItem('xmas', JSON.stringify(S));
+
+// UK guidance at 170°C fan: 20 min/kg + 70 min (under 4kg) or + 90 min (4kg and over). Thermometer is the real test.
+const turkeyMins = kg => Math.round((20 * kg + (kg < 4 ? 70 : 90)) / 5) * 5;
+const dur = m => {
+  m = Math.round(Math.abs(m));
+  if (m >= 1440) { const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return `${d} day${d > 1 ? 's' : ''}${h ? ` ${h} hr` : ''}`; }
+  const h = Math.floor(m / 60), r = m % 60; return [h && `${h} hr`, (r || !h) && `${r} min`].filter(Boolean).join(' ');
+};
+
+const LAMB = 165, TURKEY_OUT = -80, LAMB_OUT = -70; // minutes relative to main being served
+
+function steps(kg) {
+  const C = turkeyMins(kg), tin = TURKEY_OUT - C, lin = LAMB_OUT - LAMB;
+  const s = [
+    // Days before
+    { id: 'lamb-freezer', at: lin - 36 * 60, eq: 'Fridge', t: 'Lamb out of the freezer', d: 'Still wrapped, on a tray or in a dish to catch drips, bottom shelf of the fridge. It needs the full 36 hours.' },
+    { id: 'brine', at: tin - 24 * 60, eq: 'Fridge', t: 'Dry brine the turkey', d: `Unwrap, take out the giblets, pat really dry. Rub about ${Math.round(kg * 7)}g fine sea salt (~7g per kg) all over and inside. Back in the fridge uncovered, on a rack or tray, bottom shelf.` },
+    { id: 'sprout-trim', at: tin - 17 * 60, eq: 'Prep', t: 'Trim the sprouts', d: 'Trim the bases, pull off tatty outer leaves, halve the big ones. About 1.8kg for 12. Bag up in the fridge.' },
+    { id: 'herb-butter', at: tin - 16 * 60, eq: 'Prep', t: 'Make the herb butter', d: '250g softened butter, 3 crushed garlic cloves, a small bunch each of sage, thyme and parsley (chopped), zest of 1 lemon, black pepper. Roll in cling film, into the fridge.' },
+    { id: 'check-freezer', at: tin - 15 * 60, eq: 'Prep', t: 'Check you have everything', d: 'Freezer: roast potatoes, carrots, parsnips, stuffing balls, Yorkshires, red cabbage, roulades. Fridge: pigs in blankets, prawns, cocktail sauce, iceberg, melon, cheese, milk, leeks, bacon lardons, chestnuts, torte. Cupboard: goose fat, veg oil, honey, mustard, Bisto, flour, breadcrumbs.' },
+    { id: 'shelves', at: tin - 14 * 60, eq: 'Oven', t: 'Test the oven shelves', d: 'Make sure the turkey tin and lamb fit in together, and that two trays plus both gratin dishes fit for the last half hour. Easier to sort tonight than tomorrow.' },
+
+    // The day: meat
+    { id: 'butter-out', at: tin - 90, eq: 'Prep', t: 'Herb butter out of the fridge', d: 'So it’s soft enough to spread under the skin.' },
+    { id: 'turkey-fridge', at: tin - 60, eq: 'Prep', t: 'Turkey out of the fridge', d: 'An hour on the side to take the chill off. Don’t rinse it, just pat dry.' },
+    { id: 'oven-170', at: tin - 20, eq: 'Oven', t: 'Oven on: 170°C fan', d: 'Turkey on the lowest shelf, leave room for the lamb.' },
+    { id: 'turkey-butter', at: tin - 15, eq: 'Prep', t: 'Herb butter under the skin', d: 'From the neck end, slide your fingers between the skin and the breast to make a pocket. Push the butter in and smooth it from the outside. Rub any left over on the legs.' },
+    { id: 'turkey-in', at: tin, eq: 'Oven', t: `Turkey in (${dur(C)})`, d: 'In a roasting tin, breast up, loosely covered with foil.' },
+    { id: 'lamb-fridge', at: lin - 60, eq: 'Prep', t: 'Lamb out of the fridge', d: 'An hour at room temperature. Season well.' },
+    { id: 'lamb-in', at: lin, eq: 'Oven', t: `Lamb in (${dur(LAMB)})`, d: 'Same oven, 170°C fan, alongside the turkey.' },
+    { id: 'foil-off', at: TURKEY_OUT - 40, eq: 'Oven', t: 'Foil off the turkey', d: 'Baste, then leave uncovered to brown for the last 40 minutes.' },
+    { id: 'turkey-temp', at: TURKEY_OUT - 15, eq: 'Oven', t: 'Check the turkey is cooked', d: 'Thermometer in the thickest part of the thigh, not touching bone: 70°C or more, juices run clear. Not there yet? Give it 15 minutes more. It can rest for up to 1½ hours, so carry on with everything else.' },
+
+    // The day: prep
+    { id: 'sprout-blanch', at: -240, eq: 'Hob', t: 'Blanch the sprouts', d: 'Boil the kettle first (the ceramic hob is slow). Salted boiling water, 3 to 4 minutes, then straight into cold water. Drain, dry, and split into two bowls: plain, and for the bacon and chestnut pan.' },
+    { id: 'cauli', at: -210, eq: 'Air', t: 'Roast the cauliflower', d: '2 large cauliflowers in florets, a little oil, salt and pepper. Both drawers, 190°C, 12 to 15 minutes, shake halfway. Just tender and catching at the edges. Into a large ovenproof dish.' },
+    { id: 'sauce', at: -190, eq: 'Hob', t: 'Make the cheese sauce', d: 'Big pan, medium heat: melt 100g butter, stir in 100g plain flour, cook 2 minutes. Whisk in 1.2 litres warm whole milk a little at a time until thick and smooth (8 to 10 min). Off the heat, stir in 250g grated mature cheddar, 2 tsp English mustard, a pinch of nutmeg, salt and pepper.' },
+    { id: 'cauli-cheese', at: -180, eq: 'Prep', t: 'Assemble the cauliflower cheese', d: 'Pour two thirds of the sauce over the cauliflower. Top with 50g more grated cheddar. Cover and set aside.' },
+    { id: 'leeks', at: -170, eq: 'Hob', t: 'Make the leek gratin', d: '6 leeks in 1cm slices, well washed. Soften in 40g butter on medium-low for 10 to 12 minutes, no colour. Into an ovenproof dish, pour over the rest of the sauce, top with 50g breadcrumbs and 30g grated parmesan. Cover and set aside.' },
+    { id: 'prawn-prep', at: -150, eq: 'Prep', t: 'Prep the prawn cocktail', d: 'Finely shred the iceberg. Drain the prawns and pat dry. Keep lettuce, prawns and sauce separate in the fridge.' },
+    { id: 'melon', at: -140, eq: 'Prep', t: 'Cut the melon', d: 'Deseed, peel and slice. Cover and chill.' },
+    { id: 'table', at: -120, eq: 'Prep', t: 'Lay the table, get dishes out', d: 'Serving dishes, carving board and knife, gravy jug, starter glasses or bowls. Clear as much worktop as you can for the last hour.' },
+
+    // The final stretch
+    { id: 'turkey-out', at: TURKEY_OUT, eq: 'Oven', t: 'Turkey out to rest', d: 'Onto a board or tray, cover with foil and a couple of clean tea towels. Rest at least an hour. Pour the tin juices into a jug for the gravy.' },
+    { id: 'oven-200', at: TURKEY_OUT, eq: 'Oven', t: 'Oven up to 200°C fan, goose fat in', d: 'Roasting tray with about 4 tbsp goose fat on the turkey’s shelf. 10 minutes to get smoking hot.' },
+    { id: 'lamb-out', at: LAMB_OUT, eq: 'Oven', t: 'Lamb out to rest', d: 'Cover with foil. Rest up to an hour; carve at the last moment.' },
+    { id: 'pots-in', at: -70, eq: 'Oven', t: 'Roast potatoes in (goose fat)', d: 'From frozen. Keep the veggie portion back! Carefully tip into the hot fat and turn to coat. About an hour, turning halfway.' },
+    { id: 'stuffing', at: -60, eq: 'Air', t: 'Stuffing balls in: drawer 2', d: 'From frozen, 180°C, about 20 minutes, shake halfway. Then into a dish and cover with foil.' },
+    { id: 'starters', at: -50, eq: 'Prep', t: 'Assemble the starters', d: 'Iceberg into glasses or bowls, prawns on top, spoon the sauce over. Plate the melon.' },
+    { id: 'serve-starters', at: -45, eq: 'Prep', t: 'Serve the starters', d: 'Everyone sits down. The next steps keep going while they eat.' },
+    { id: 'veggie-pots', at: -45, eq: 'Air', t: 'Veggie roast potatoes in: drawer 1', d: 'From frozen, tossed in veg oil, 200°C, 35 to 40 minutes, shake every 10 minutes. Use clean tongs, not the goose fat ones.' },
+    { id: 'roots-in', at: -45, eq: 'Oven', t: 'Carrots and parsnips in', d: 'From frozen, one tray, carrots one side and parsnips the other, a drizzle of oil. About 40 minutes. Glaze comes later.' },
+    { id: 'pots-turn', at: -40, eq: 'Oven', t: 'Turn the roast potatoes', d: 'Turn them over and spoon the fat over.' },
+    { id: 'gratins-in', at: -35, eq: 'Oven', t: 'Cauliflower cheese and leek gratin in', d: '25 to 30 minutes until bubbling and golden. Add 5 to 10 minutes if they were in the fridge.' },
+    { id: 'pigs', at: -25, eq: 'Air', t: 'Pigs in blankets in: drawer 2', d: '190°C, 18 to 20 minutes, turn halfway. If they don’t all fit, put the rest on the carrot tray in the oven now.' },
+    { id: 'sprouts', at: -20, eq: 'Hob', t: 'Fry the sprouts', d: 'Two big frying pans (give them 3 or 4 minutes to heat). Pan 1: 200g bacon lardons until crisp, then half the sprouts and 180g cooked chestnuts, halved. Pan 2: a knob of butter and the rest of the sprouts. 8 to 10 minutes until golden, season.' },
+    { id: 'glaze', at: -15, eq: 'Oven', t: 'Glaze the carrots and parsnips', d: 'Carrots: 2 tbsp honey and a good pinch of sea salt. Parsnips: 2 tbsp honey and 1 tbsp wholegrain mustard. Toss and put back for 10 to 15 minutes. Honey burns, so keep an eye on it. Tuck the stuffing balls in to warm through.' },
+    { id: 'cabbage', at: -15, eq: 'Microwave', t: 'Red cabbage in the microwave', d: 'From frozen, follow the pack for 800W and stir halfway. Keep covered.' },
+    { id: 'gravy', at: -12, eq: 'Hob', t: 'Make the gravy', d: 'Bisto with boiling kettle water and the turkey juices (skim the fat off). About 1.5 litres for 12. Keep it on the lowest setting, stirring now and then.' },
+    { id: 'pots-out', at: -10, eq: 'Oven', t: 'Roast potatoes out', d: 'Into a dish, sprinkle with flaky salt.' },
+    { id: 'carve-turkey', at: -10, eq: 'Prep', t: 'Carve the turkey', d: 'Pour any resting juices into the gravy.' },
+    { id: 'carve-lamb', at: -7, eq: 'Prep', t: 'Carve the lamb', d: '' },
+    { id: 'yorkies', at: -5, eq: 'Oven', t: 'Gratins out, Yorkshires in', d: 'Yorkshires from frozen, 200°C fan, 3 to 4 minutes. Carrots, parsnips and stuffing out too.' },
+    { id: 'air-out', at: -5, eq: 'Air', t: 'Veggie potatoes and pigs out', d: 'Veggie potatoes into their own dish, so nobody mixes them up.' },
+    { id: 'finish', at: -2, eq: 'Microwave', t: 'Last bits', d: 'Red cabbage another 2 minutes. Gravy into the jug. Yorkshires out.' },
+    { id: 'serve', at: 0, eq: 'Prep', t: 'Serve the main!', d: 'Everything to the table.' },
+
+    // Pudding
+    { id: 'roulade', at: 10, eq: 'Fridge', t: 'Raspberry roulades out of the freezer', d: 'Unwrap onto serving plates. They need 45 minutes to defrost.' },
+    { id: 'torte', at: 25, eq: 'Fridge', t: 'Chocolate torte out of the fridge', d: 'Takes the chill off so it’s softer. If it’s frozen, follow the pack, which will need longer.' },
+    { id: 'pud', at: 55, eq: 'Microwave', t: 'Heat the Christmas pudding', d: 'Follow the pack for 800W, including the standing time.' },
+    { id: 'dessert', at: 60, eq: 'Prep', t: 'Serve the puddings', d: 'Then sit down. You’ve earned it.' },
+  ];
+  for (let m = 60; m < C - 40; m += 60)
+    s.push({ id: `baste-${m}`, at: tin + m, eq: 'Oven', t: 'Baste the turkey', d: 'Spoon the juices over it and put the foil back. Be quick so the oven stays hot.', min: 60 });
+  // Minutes for the step's timer button.
+  const MIN = { 'turkey-fridge': 60, 'turkey-in': C, 'lamb-fridge': 60, 'lamb-in': LAMB, 'sprout-blanch': 4, cauli: 15, leeks: 12,
+    'oven-200': 10, 'pots-in': 30, 'pots-turn': 30, stuffing: 20, 'veggie-pots': 40, 'roots-in': 30, 'gratins-in': 30, pigs: 20,
+    sprouts: 10, glaze: 12, yorkies: 4, roulade: 45, 'turkey-temp': 15 };
+  for (const x of s) x.min ??= MIN[x.id];
+  return s.sort((a, b) => a.at - b.at);
+}
+
+const fmtT = d => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const fmtD = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const rel = ms => { const m = Math.round(ms / 60000); return m === 0 ? 'now' : m > 0 ? `in ${dur(m)}` : `${dur(m)} ago`; };
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+function render() {
+  const T = new Date(`${DATE}T${S.time}`), now = Date.now(), day = T.toDateString();
+  const list = current = steps(S.kg).map(s => ({ ...s, when: new Date(+T + s.at * 60000) }));
+  const next = list.find(s => !S.done[s.id]);
+  const groups = {};
+  for (const s of list) {
+    const g = s.when.toDateString() !== day ? fmtD(s.when) : s.at < -90 ? 'Christmas Day: roasting & prep' : s.at <= 0 ? 'The final stretch' : 'Pudding';
+    (groups[g] ||= []).push(s);
+  }
+  $('#list').innerHTML = Object.entries(groups).map(([g, items]) => `<h2>${g}</h2><ol>${items.map(s => {
+    const cls = S.done[s.id] ? 'done' : s === next ? 'next' : s.when < now ? 'late' : '';
+    return `<li><label class="item ${cls}" id="i-${s.id}">
+      <div class="time">${fmtT(s.when)}<small>${fmtD(s.when)}</small></div>
+      <input type="checkbox" data-id="${s.id}" ${S.done[s.id] ? 'checked' : ''} aria-label="${esc(s.t)}">
+      <div><div class="title">${esc(s.t)} <span class="tag ${s.eq}">${s.eq === 'Air' ? 'Air fryer' : s.eq}</span></div>${s.d ? `<div class="detail">${esc(s.d)}</div>` : ''}</div>
+      <div class="rel">${S.done[s.id] ? '' : rel(s.when - now)}${s.min && !S.done[s.id] ? `<button class="tbtn" data-timer="${s.id}">⏱ ${dur(s.min)}</button>` : ''}</div>
+    </label></li>`; }).join('')}</ol>`).join('');
+
+  const done = list.filter(s => S.done[s.id]).length;
+  $('#count').textContent = `${done} of ${list.length} done`;
+  $('#bar').style.width = `${(done / list.length) * 100}%`;
+  $('#clock').textContent = fmtT(new Date());
+  $('#nextup').innerHTML = next ? `Next, ${fmtT(next.when)} (${rel(next.when - now)})<b>${esc(next.t)}</b>` : '<b>All done. Merry Christmas!</b>';
+  const C = turkeyMins(S.kg), at = m => fmtT(new Date(+T + m * 60000));
+  $('#facts').innerHTML = [
+    ['Turkey roasts for', dur(C)], ['Turkey in / out', `${at(TURKEY_OUT - C)} / ${at(TURKEY_OUT)}`],
+    ['Lamb in / out', `${at(LAMB_OUT - LAMB)} / ${at(LAMB_OUT)}`], ['Starters', at(-45)], ['Pudding', at(60)],
+  ].map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
+}
+
+$('#time').value = S.time; $('#kg').value = S.kg;
+for (const k of ['time', 'kg']) $('#' + k).addEventListener('change', e => {
+  if (!e.target.value) return;
+  S[k] = k === 'kg' ? Math.min(12, Math.max(3, +e.target.value)) : e.target.value; save(); render();
+});
+$('#list').addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; S.done[id] = e.target.checked || undefined; save(); render(); });
+$('#reset').onclick = () => { if (confirm('Untick every step?')) { S.done = {}; save(); render(); } };
+$('#jump').onclick = () => ($('.item.next') || $('.item:not(.done)'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+// Keep the iPad awake while cooking. iOS drops the lock when the app is hidden, so take it again on return.
+let lock = null;
+const wake = async () => { try { lock = await navigator.wakeLock.request('screen'); $('#wake').classList.add('on'); $('#wake').textContent = 'Screen staying on'; lock.onrelease = () => { $('#wake').classList.remove('on'); $('#wake').textContent = 'Keep screen on'; }; } catch { alert('This device can’t keep the screen on. Set Auto-Lock to Never in Settings instead.'); } };
+let want = false;
+$('#wake').onclick = () => { want = !(lock && !lock.released); want ? wake() : lock.release(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); if (want && lock?.released) wake(); } });
+
+// Timers: stored as end times, so they survive the app being closed or the iPad sleeping.
+let current = [], ac;
+const clock = ms => { const t = Math.round(Math.abs(ms) / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
+const beep = () => { if (!ac) return; [0, .45, .9].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d;
+  o.frequency.value = 880; o.connect(g).connect(ac.destination); g.gain.setValueAtTime(.4, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.start(t); o.stop(t + .35); }); };
+
+function drawTimers() {
+  S.timers.sort((a, b) => a.end - b.end);
+  $('#tlist').innerHTML = S.timers.map(t => `<div class="timer" data-id="${t.id}"><span class="tname">${esc(t.name)}</span><span class="tleft"></span>
+    <button data-stop="${t.id}" aria-label="Stop ${esc(t.name)} timer">✕</button></div>`).join('');
+  tick();
+}
+function tick() {
+  const now = Date.now();
+  for (const t of S.timers) {
+    const el = $(`.timer[data-id="${t.id}"]`), left = t.end - now;
+    el.classList.toggle('ring', left <= 0);
+    el.querySelector('.tleft').textContent = left > 0 ? clock(left) : `Done! +${clock(left)}`;
+    if (left <= 0 && now - (t.rang || 0) >= 20000) { t.rang = now; save(); beep(); } // repeat every 20s until stopped
+  }
+}
+function openTimer(name = '', min = '') {
+  ac ||= new AudioContext(); ac.resume(); // iOS only allows sound after a tap
+  $('#tName').value = name; $('#tMin').value = min;
+  $('#tAt').value = $('#tAt').dataset.now = fmtT(new Date());
+  $('#dlg').showModal(); (name ? $('#tGo') : $('#tName')).focus();
+}
+$('#addTimer').onclick = () => openTimer();
+$('#tCancel').onclick = () => $('#dlg').close();
+$('.quick').onclick = e => { const ago = e.target.dataset.ago; if (ago) $('#tAt').value = fmtT(new Date(Date.now() - ago * 60000)); };
+$('#tform').addEventListener('submit', () => {
+  const [h, m] = $('#tAt').value.split(':'), at = new Date(); at.setHours(h, m, 0, 0);
+  const start = $('#tAt').value === $('#tAt').dataset.now ? Date.now() : Math.min(+at, Date.now()); // untouched = right now, to the second
+  const end = start + $('#tMin').value * 60000;
+  S.timers.push({ id: String(Date.now()), name: $('#tName').value.trim(), end, rang: end <= Date.now() ? Date.now() : 0 });
+  save(); drawTimers();
+});
+$('#tlist').onclick = e => { const id = e.target.dataset.stop; if (id) { S.timers = S.timers.filter(t => t.id !== id); save(); drawTimers(); } };
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-timer]'); if (!b) return;
+  e.preventDefault(); const s = current.find(x => x.id === b.dataset.timer); openTimer(s.t.replace(/ \(.*\)$/, ''), s.min);
+});
+
+render();
+drawTimers();
+setInterval(tick, 1000);
+setInterval(render, 30000);
+setTimeout(() => $('#jump').click(), 300);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
