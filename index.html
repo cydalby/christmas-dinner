@@ -162,6 +162,7 @@ const DATE = `${new Date().getFullYear()}-12-25`; // Christmas Day this year
 const S = Object.assign({ time: '15:00', done: {}, timers: [] }, JSON.parse(localStorage.getItem('xmas') || '{}'));
 const save = () => localStorage.setItem('xmas', JSON.stringify(S));
 
+const r5 = m => Math.round(m / 5) * 5; // times shown to the nearest 5 min
 const KG = 6.5, TURKEY = 206; // this year's turkey: 6.5kg, 3 hr 26 min. Thermometer is the real test.
 const dur = m => {
   m = Math.round(Math.abs(m));
@@ -252,7 +253,7 @@ const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&g
 
 function render() {
   const T = new Date(`${DATE}T${S.time}`), now = Date.now(), day = T.toDateString();
-  const list = current = steps(KG).map(s => ({ ...s, when: new Date(+T + s.at * 60000) }));
+  const list = current = steps(KG).map(s => ({ ...s, when: new Date(+T + r5(s.at) * 60000) }));
   const next = list.find(s => !S.done[s.id]);
   const groups = {};
   for (const s of list) {
@@ -273,7 +274,7 @@ function render() {
   $('#bar').style.width = `${(done / list.length) * 100}%`;
   $('#clock').textContent = fmtT(new Date());
   $('#nextup').innerHTML = next ? `Next, ${fmtT(next.when)} (${rel(next.when - now)})<b>${esc(next.t)}</b>` : '<b>All done. Merry Christmas!</b>';
-  const C = TURKEY, at = m => fmtT(new Date(+T + m * 60000));
+  const C = TURKEY, at = m => fmtT(new Date(+T + r5(m) * 60000));
   $('#facts').innerHTML = [
     ['Turkey roasts for', dur(C)], ['Turkey in / out', `${at(TURKEY_OUT - C)} / ${at(TURKEY_OUT)}`],
     ['Lamb in / out', `${at(LAMB_OUT - LAMB)} / ${at(LAMB_OUT)}`], ['Starters', at(-45)], ['Pudding', at(60)],
