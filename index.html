@@ -111,7 +111,6 @@
     </div>
     <div class="panel">
       <label class="field">Main served at <input type="time" id="time" step="300"></label>
-      <label class="field">Turkey weight (kg) <input type="number" id="kg" min="3" max="12" step="0.1"></label>
       <ul class="facts" id="facts"></ul>
     </div>
     <div class="panel btns">
@@ -160,11 +159,10 @@
 <script>
 const $ = s => document.querySelector(s);
 const DATE = `${new Date().getFullYear()}-12-25`; // Christmas Day this year
-const S = Object.assign({ time: '15:00', kg: 6.5, done: {}, timers: [] }, JSON.parse(localStorage.getItem('xmas') || '{}'));
+const S = Object.assign({ time: '15:00', done: {}, timers: [] }, JSON.parse(localStorage.getItem('xmas') || '{}'));
 const save = () => localStorage.setItem('xmas', JSON.stringify(S));
 
-// UK guidance at 170°C fan: 20 min/kg + 70 min (under 4kg) or + 90 min (4kg and over). Thermometer is the real test.
-const turkeyMins = kg => Math.round((20 * kg + (kg < 4 ? 70 : 90)) / 5) * 5;
+const KG = 6.5, TURKEY = 206; // this year's turkey: 6.5kg, 3 hr 26 min. Thermometer is the real test.
 const dur = m => {
   m = Math.round(Math.abs(m));
   if (m >= 1440) { const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return `${d} day${d > 1 ? 's' : ''}${h ? ` ${h} hr` : ''}`; }
@@ -174,7 +172,7 @@ const dur = m => {
 const LAMB = 165, TURKEY_OUT = -80, LAMB_OUT = -70; // minutes relative to main being served
 
 function steps(kg) {
-  const C = turkeyMins(kg), tin = TURKEY_OUT - C, lin = LAMB_OUT - LAMB;
+  const C = TURKEY, tin = TURKEY_OUT - C, lin = LAMB_OUT - LAMB;
   const s = [
     // Days before
     { id: 'lamb-freezer', at: lin - 36 * 60, eq: 'Fridge', t: 'Lamb out of the freezer', d: 'Still wrapped, on a tray or in a dish to catch drips, bottom shelf of the fridge. It needs the full 36 hours.' },
@@ -254,7 +252,7 @@ const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&g
 
 function render() {
   const T = new Date(`${DATE}T${S.time}`), now = Date.now(), day = T.toDateString();
-  const list = current = steps(S.kg).map(s => ({ ...s, when: new Date(+T + s.at * 60000) }));
+  const list = current = steps(KG).map(s => ({ ...s, when: new Date(+T + s.at * 60000) }));
   const next = list.find(s => !S.done[s.id]);
   const groups = {};
   for (const s of list) {
@@ -275,18 +273,15 @@ function render() {
   $('#bar').style.width = `${(done / list.length) * 100}%`;
   $('#clock').textContent = fmtT(new Date());
   $('#nextup').innerHTML = next ? `Next, ${fmtT(next.when)} (${rel(next.when - now)})<b>${esc(next.t)}</b>` : '<b>All done. Merry Christmas!</b>';
-  const C = turkeyMins(S.kg), at = m => fmtT(new Date(+T + m * 60000));
+  const C = TURKEY, at = m => fmtT(new Date(+T + m * 60000));
   $('#facts').innerHTML = [
     ['Turkey roasts for', dur(C)], ['Turkey in / out', `${at(TURKEY_OUT - C)} / ${at(TURKEY_OUT)}`],
     ['Lamb in / out', `${at(LAMB_OUT - LAMB)} / ${at(LAMB_OUT)}`], ['Starters', at(-45)], ['Pudding', at(60)],
   ].map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
 }
 
-$('#time').value = S.time; $('#kg').value = S.kg;
-for (const k of ['time', 'kg']) $('#' + k).addEventListener('change', e => {
-  if (!e.target.value) return;
-  S[k] = k === 'kg' ? Math.min(12, Math.max(3, +e.target.value)) : e.target.value; save(); render();
-});
+$('#time').value = S.time;
+$('#time').addEventListener('change', e => { if (e.target.value) { S.time = e.target.value; save(); render(); } });
 $('#list').addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; S.done[id] = e.target.checked || undefined; save(); render(); });
 $('#reset').onclick = () => { if (confirm('Untick every step?')) { S.done = {}; save(); render(); } };
 $('#jump').onclick = () => ($('.item.next') || $('.item:not(.done)'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
