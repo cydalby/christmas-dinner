@@ -181,7 +181,7 @@ function steps(kg) {
     { id: 'brine', at: tin - 24 * 60, eq: 'Fridge', t: 'Dry brine the turkey', d: `Unwrap, take out the giblets, pat really dry. Rub about ${Math.round(kg * 7)}g fine sea salt (~7g per kg) all over and inside. Back in the fridge uncovered, on a rack or tray, bottom shelf.` },
     { id: 'sprout-trim', at: tin - 17 * 60, eq: 'Prep', t: 'Trim the sprouts', d: 'Trim the bases, pull off tatty outer leaves, halve the big ones. About 1.8kg for 12. Bag up in the fridge.' },
     { id: 'herb-butter', at: tin - 16 * 60, eq: 'Prep', t: 'Make the herb butter', d: '250g softened butter, 3 crushed garlic cloves, a small bunch each of sage, thyme and parsley (chopped), zest of 1 lemon, black pepper. Roll in cling film, into the fridge.' },
-    { id: 'check-freezer', at: tin - 15 * 60, eq: 'Prep', t: 'Check you have everything', d: 'Freezer: roast potatoes, carrots, parsnips, stuffing balls, Yorkshires, red cabbage, roulades. Fridge: pigs in blankets, prawns, cocktail sauce, iceberg, melon, cheese, milk, leeks, bacon lardons, chestnuts, torte. Cupboard: goose fat, veg oil, honey, mustard, Bisto, flour, breadcrumbs.' },
+    { id: 'check-freezer', at: tin - 15 * 60, eq: 'Prep', t: 'Check you have everything', d: 'Freezer: roast potatoes, carrots, parsnips, stuffing balls, Yorkshires, red cabbage, roulades. Fridge: fake turkey (check the pack), pigs in blankets, prawns, cocktail sauce, iceberg, melon, cheese, milk, leeks, bacon lardons, chestnuts, torte. Cupboard: goose fat, veg oil, honey, mustard, Bisto, flour, breadcrumbs.' },
     { id: 'shelves', at: tin - 14 * 60, eq: 'Oven', t: 'Test the oven shelves', d: 'Make sure the turkey tin and lamb fit in together, and that two trays plus both gratin dishes fit for the last half hour. Easier to sort tonight than tomorrow.' },
 
     // The day: meat
@@ -215,6 +215,7 @@ function steps(kg) {
     { id: 'serve-starters', at: -45, eq: 'Prep', t: 'Serve the starters', d: 'Everyone sits down. The next steps keep going while they eat.' },
     { id: 'veggie-pots', at: -45, eq: 'Air', t: 'Veggie roast potatoes in: drawer 1', d: 'From frozen, tossed in veg oil, 200°C, 35 to 40 minutes, shake every 10 minutes. Use clean tongs, not the goose fat ones.' },
     { id: 'roots-in', at: -45, eq: 'Oven', t: 'Carrots and parsnips in', d: 'From frozen, one tray, carrots one side and parsnips the other, a drizzle of oil. About 40 minutes. Glaze comes later.' },
+    { id: 'fake-turkey', at: -40, eq: 'Oven', t: 'Veggie fake turkey in', d: 'Into the lamb’s space, on its own tray. The pack says 180°C fan for 35 minutes; the oven is at 200°C, so cover loosely with foil and check it at 30. No room? Air fryer drawer 2, 180°C, 35 minutes, and the pigs in blankets go on the carrot tray in the oven.', min: 35 },
     { id: 'pots-turn', at: -40, eq: 'Oven', t: 'Turn the roast potatoes', d: 'Turn them over and spoon the fat over.' },
     { id: 'gratins-in', at: -35, eq: 'Oven', t: 'Cauliflower cheese and leek gratin in', d: '25 to 30 minutes until bubbling and golden. Add 5 to 10 minutes if they were in the fridge.' },
     { id: 'pigs', at: -25, eq: 'Air', t: 'Pigs in blankets in: drawer 2', d: '190°C, 18 to 20 minutes, turn halfway. If they don’t all fit, put the rest on the carrot tray in the oven now.' },
@@ -225,7 +226,7 @@ function steps(kg) {
     { id: 'pots-out', at: -10, eq: 'Oven', t: 'Roast potatoes out', d: 'Into a dish, sprinkle with flaky salt.' },
     { id: 'carve-turkey', at: -10, eq: 'Prep', t: 'Carve the turkey', d: 'Pour any resting juices into the gravy.' },
     { id: 'carve-lamb', at: -7, eq: 'Prep', t: 'Carve the lamb', d: '' },
-    { id: 'yorkies', at: -5, eq: 'Oven', t: 'Gratins out, Yorkshires in', d: 'Yorkshires from frozen, 200°C fan, 3 to 4 minutes. Carrots, parsnips and stuffing out too.' },
+    { id: 'yorkies', at: -5, eq: 'Oven', t: 'Gratins out, Yorkshires in', d: 'Yorkshires from frozen, 200°C fan, 3 to 4 minutes. Carrots, parsnips, stuffing and the fake turkey out too.' },
     { id: 'air-out', at: -5, eq: 'Air', t: 'Veggie potatoes and pigs out', d: 'Veggie potatoes into their own dish, so nobody mixes them up.' },
     { id: 'finish', at: -2, eq: 'Microwave', t: 'Last bits', d: 'Red cabbage another 2 minutes. Gravy into the jug. Yorkshires out.' },
     { id: 'serve', at: 0, eq: 'Prep', t: 'Serve the main!', d: 'Everything to the table.' },
