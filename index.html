@@ -89,6 +89,10 @@
   .quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
   .quick button { font-size: 14px; padding: 4px 12px; }
   dialog .btns { justify-content: flex-end; margin-top: 14px; }
+  #who { width: min(560px, 92vw); }
+  #who h4 { font: 500 20px Fraunces, Georgia, serif; margin: 16px 0 6px; }
+  #who p { margin: 0 0 4px; line-height: 1.5; }
+  #who b { font-weight: 600; }
   dialog .go { background: var(--accent); color: #fff; border-color: var(--accent); }
 </style>
 </head>
@@ -114,6 +118,7 @@
       <button id="wake">Keep screen on</button>
       <button id="jump">Jump to next</button>
       <button id="reset">Untick all</button>
+      <button onclick="who.showModal()">Who's having what</button>
     </div>
     <div class="panel legend">
       <span class="tag Oven">Oven</span><span class="tag Air">Air fryer</span><span class="tag Hob">Hob</span>
@@ -135,6 +140,20 @@
       <button type="button" data-ago="5">5 min ago</button><button type="button" data-ago="10">10 min ago</button><button type="button" data-ago="15">15 min ago</button>
     </div>
     <div class="btns"><button type="button" id="tCancel">Cancel</button><button class="go" id="tGo">Start timer</button></div>
+  </form>
+</dialog>
+
+<dialog id="who">
+  <form method="dialog">
+    <h3>Who's having what</h3>
+    <h4>Starters</h4>
+    <p><b>Prawn cocktail (7):</b> Charlotte, Olivia, Mike, Pam, Tom, Sara, Grandad</p>
+    <p><b>Melon (5):</b> Cy, Grandma, Rose, April, James</p>
+    <h4>Desserts</h4>
+    <p><b>Christmas pudding (6):</b> Mike, Tom, April, Cy, Sara, Grandad</p>
+    <p><b>Chocolate torte (2):</b> James, Charlotte</p>
+    <p><b>Raspberry roulade (4):</b> Grandma, Rose, Olivia, Pam</p>
+    <div class="btns"><button class="go">Close</button></div>
   </form>
 </dialog>
 
