@@ -179,12 +179,11 @@ function steps(kg) {
     { id: 'lamb-freezer', at: lin - 36 * 60, eq: 'Fridge', t: 'Lamb out of the freezer', d: 'Still wrapped, on a tray or in a dish to catch drips, bottom shelf of the fridge. It needs the full 36 hours.' },
     { id: 'brine', at: tin - 24 * 60, eq: 'Fridge', t: 'Dry brine the turkey', d: `Unwrap, take out the giblets, pat really dry. Rub about ${Math.round(kg * 7)}g fine sea salt (~7g per kg) all over and inside. Back in the fridge uncovered, on a rack or tray, bottom shelf.` },
     { id: 'sprout-trim', at: tin - 17 * 60, eq: 'Prep', t: 'Trim the sprouts', d: 'Trim the bases, pull off tatty outer leaves, halve the big ones. About 1.8kg for 12. Bag up in the fridge.' },
-    { id: 'herb-butter', at: tin - 16 * 60, eq: 'Prep', t: 'Make the herb butter', d: '250g softened butter, 3 crushed garlic cloves, a small bunch each of sage, thyme and parsley (chopped), zest of 1 lemon, black pepper. Roll in cling film, into the fridge.' },
-    { id: 'check-freezer', at: tin - 15 * 60, eq: 'Prep', t: 'Check you have everything', d: 'Freezer: roast potatoes, carrots, parsnips, stuffing balls, Yorkshires, red cabbage, roulades. Fridge: fake turkey (check the pack), pigs in blankets, prawns, cocktail sauce, iceberg, melon, cheese, milk, leeks, bacon lardons, chestnuts, torte. Cupboard: goose fat, veg oil, honey, mustard, Bisto, flour, breadcrumbs.' },
-    { id: 'shelves', at: tin - 14 * 60, eq: 'Oven', t: 'Test the oven shelves', d: 'Make sure the turkey tin and lamb fit in together, and that two trays plus both gratin dishes fit for the last half hour. Easier to sort tonight than tomorrow.' },
+    { id: 'check-freezer', at: tin - 15 * 60, eq: 'Prep', t: 'Check you have everything', d: 'Freezer: roast potatoes, carrots, parsnips, stuffing balls, Yorkshires, red cabbage, roulades, prawns. Fridge: fake turkey (check the pack), pigs in blankets, cocktail sauce, iceberg, melon, cheese, milk, leeks, bacon lardons, chestnuts, torte. Cupboard: goose fat, veg oil, honey, mustard, Bisto, flour, breadcrumbs.' },
 
     // The day: meat
-    { id: 'butter-out', at: tin - 90, eq: 'Prep', t: 'Herb butter out of the fridge', d: 'So it’s soft enough to spread under the skin.' },
+    { id: 'butter-out', at: tin - 90, eq: 'Prep', t: 'Butter out of the fridge', d: '250g, so it softens for the herb butter.' },
+    { id: 'herb-butter', at: tin - 40, eq: 'Prep', t: 'Make the herb butter', d: '250g softened butter, 3 crushed garlic cloves, a small bunch each of sage, thyme and parsley (chopped), zest of 1 lemon, black pepper. Mash together in a bowl.' },
     { id: 'turkey-fridge', at: tin - 60, eq: 'Prep', t: 'Turkey out of the fridge', d: 'An hour on the side to take the chill off. Don’t rinse it, just pat dry.' },
     { id: 'oven-170', at: tin - 20, eq: 'Oven', t: 'Oven on: 170°C fan', d: 'Turkey on the lowest shelf, leave room for the lamb.' },
     { id: 'turkey-butter', at: tin - 15, eq: 'Prep', t: 'Herb butter under the skin', d: 'From the neck end, slide your fingers between the skin and the breast to make a pocket. Push the butter in and smooth it from the outside. Rub any left over on the legs.' },
@@ -195,6 +194,7 @@ function steps(kg) {
     { id: 'turkey-temp', at: TURKEY_OUT - 15, eq: 'Oven', t: 'Check the turkey is cooked', d: 'Thermometer in the thickest part of the thigh, not touching bone: 70°C or more, juices run clear. Not there yet? Give it 15 minutes more. It can rest for up to 1½ hours, so carry on with everything else.' },
 
     // The day: prep
+    { id: 'prawns', at: -45 - 270, eq: 'Fridge', t: 'Defrost the prawns', d: 'Out of the freezer, into a covered bowl in the fridge. They need 4½ hours before the starters.', min: 270 },
     { id: 'sprout-blanch', at: -240, eq: 'Hob', t: 'Blanch the sprouts', d: 'Boil the kettle first (the ceramic hob is slow). Salted boiling water, 3 to 4 minutes, then straight into cold water. Drain, dry, and split into two bowls: plain, and for the bacon and chestnut pan.' },
     { id: 'cauli', at: -210, eq: 'Air', t: 'Roast the cauliflower', d: '2 large cauliflowers in florets, a little oil, salt and pepper. Both drawers, 190°C, 12 to 15 minutes, shake halfway. Just tender and catching at the edges. Into a large ovenproof dish.' },
     { id: 'sauce', at: -190, eq: 'Hob', t: 'Make the cheese sauce', d: 'Big pan, medium heat: melt 100g butter, stir in 100g plain flour, cook 2 minutes. Whisk in 1.2 litres warm whole milk a little at a time until thick and smooth (8 to 10 min). Off the heat, stir in 250g grated mature cheddar, 2 tsp English mustard, a pinch of nutmeg, salt and pepper.' },
